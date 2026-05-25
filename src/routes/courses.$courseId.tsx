@@ -6,7 +6,6 @@ import { Badge } from "@/components/ui/badge";
 import {
   ArrowLeft, CheckCircle, ChevronDown, ChevronUp, Clock, Globe,
   Infinity as InfinityIcon, Lock, PlayCircle, Star, Users, Video as VideoIcon, Award,
-  CalendarDays, Radio,
 } from "lucide-react";
 import { toast } from "sonner";
 import { formatINR, formatVideoTotal, mockCourses } from "@/lib/admin-mock";
