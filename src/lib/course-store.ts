@@ -158,7 +158,7 @@ export const useCourseStore = create<CourseStore>()(
         })),
       reset: () => set({ course: initialCourse }),
       loadCourse: (data) =>
-        set((s) => ({ course: { ...initialCourse, ...data, dirty: false } as Course })),
+        set(() => ({ course: { ...initialCourse, ...data, dirty: false } as Course })),
     }),
     { name: "course-builder-v2" },
   ),
