@@ -9,6 +9,7 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as VerifyOtpRouteImport } from './routes/verify-otp'
 import { Route as TutorsRouteImport } from './routes/tutors'
 import { Route as SignupRouteImport } from './routes/signup'
 import { Route as LoginRouteImport } from './routes/login'
@@ -35,6 +36,11 @@ import { Route as AdminLayoutCoursesCourseIdIndexRouteImport } from './routes/ad
 import { Route as LearnCourseCourseIdVideoVideoIdRouteImport } from './routes/learn.course.$courseId.video.$videoId'
 import { Route as AdminLayoutCoursesCourseIdEditRouteImport } from './routes/admin/_layout.courses.$courseId.edit'
 
+const VerifyOtpRoute = VerifyOtpRouteImport.update({
+  id: '/verify-otp',
+  path: '/verify-otp',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const TutorsRoute = TutorsRouteImport.update({
   id: '/tutors',
   path: '/tutors',
@@ -170,6 +176,7 @@ export interface FileRoutesByFullPath {
   '/login': typeof LoginRoute
   '/signup': typeof SignupRoute
   '/tutors': typeof TutorsRoute
+  '/verify-otp': typeof VerifyOtpRoute
   '/dashboard': typeof StudentDashboardRoute
   '/my-courses': typeof StudentMyCoursesRoute
   '/orders': typeof StudentOrdersRoute
@@ -196,6 +203,7 @@ export interface FileRoutesByTo {
   '/login': typeof LoginRoute
   '/signup': typeof SignupRoute
   '/tutors': typeof TutorsRoute
+  '/verify-otp': typeof VerifyOtpRoute
   '/dashboard': typeof StudentDashboardRoute
   '/my-courses': typeof StudentMyCoursesRoute
   '/orders': typeof StudentOrdersRoute
@@ -223,6 +231,7 @@ export interface FileRoutesById {
   '/login': typeof LoginRoute
   '/signup': typeof SignupRoute
   '/tutors': typeof TutorsRoute
+  '/verify-otp': typeof VerifyOtpRoute
   '/_student/dashboard': typeof StudentDashboardRoute
   '/_student/my-courses': typeof StudentMyCoursesRoute
   '/_student/orders': typeof StudentOrdersRoute
@@ -251,6 +260,7 @@ export interface FileRouteTypes {
     | '/login'
     | '/signup'
     | '/tutors'
+    | '/verify-otp'
     | '/dashboard'
     | '/my-courses'
     | '/orders'
@@ -277,6 +287,7 @@ export interface FileRouteTypes {
     | '/login'
     | '/signup'
     | '/tutors'
+    | '/verify-otp'
     | '/dashboard'
     | '/my-courses'
     | '/orders'
@@ -303,6 +314,7 @@ export interface FileRouteTypes {
     | '/login'
     | '/signup'
     | '/tutors'
+    | '/verify-otp'
     | '/_student/dashboard'
     | '/_student/my-courses'
     | '/_student/orders'
@@ -331,6 +343,7 @@ export interface RootRouteChildren {
   LoginRoute: typeof LoginRoute
   SignupRoute: typeof SignupRoute
   TutorsRoute: typeof TutorsRoute
+  VerifyOtpRoute: typeof VerifyOtpRoute
   AdminLayoutRoute: typeof AdminLayoutRouteWithChildren
   AdminLoginRoute: typeof AdminLoginRoute
   AdminIndexRoute: typeof AdminIndexRoute
@@ -339,6 +352,13 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/verify-otp': {
+      id: '/verify-otp'
+      path: '/verify-otp'
+      fullPath: '/verify-otp'
+      preLoaderRoute: typeof VerifyOtpRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/tutors': {
       id: '/tutors'
       path: '/tutors'
@@ -590,6 +610,7 @@ const rootRouteChildren: RootRouteChildren = {
   LoginRoute: LoginRoute,
   SignupRoute: SignupRoute,
   TutorsRoute: TutorsRoute,
+  VerifyOtpRoute: VerifyOtpRoute,
   AdminLayoutRoute: AdminLayoutRouteWithChildren,
   AdminLoginRoute: AdminLoginRoute,
   AdminIndexRoute: AdminIndexRoute,

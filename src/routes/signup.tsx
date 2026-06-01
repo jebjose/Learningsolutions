@@ -20,7 +20,7 @@ const schema = z
     phone: z.string().trim().max(20).optional().or(z.literal("")),
     password: z.string().min(6, "Minimum 6 characters").max(72),
     confirm: z.string(),
-    terms: z.literal(true, {
+    terms: z.boolean().refine((val) => val === true, {
     message: "You must accept the terms",
 }),
   })
@@ -43,7 +43,7 @@ export const Route = createFileRoute("/signup")({
 function SignupPage() {
   const [show, setShow] = useState(false);
   const navigate = useNavigate();
-  const signup = useStudentAuth((s) => s.signup);
+  const requestSignup = useStudentAuth((s) => s.requestSignup);
 
   const form = useForm<FormValues>({
     resolver: zodResolver(schema),
@@ -51,15 +51,15 @@ function SignupPage() {
   });
 
   const onSubmit = async (values: FormValues) => {
-    const res = await signup({
+    const res = await requestSignup({
       name: values.name,
       email: values.email,
       phone: values.phone || undefined,
       password: values.password,
     });
     if (res.ok) {
-      toast.success("Account created — welcome!");
-      navigate({ to: "/courses" });
+      toast.success("OTP sent to your email");
+      navigate({ to: "/verify-otp" });
     } else {
       toast.error(res.error);
     }
@@ -149,10 +149,10 @@ function SignupPage() {
 
         <div className="hidden items-center justify-center rounded-2xl bg-gradient-to-br from-accent/10 via-accent/5 to-transparent p-10 md:flex">
           <div className="max-w-sm space-y-4 text-center">
-            <h2 className="text-xl font-semibold">60 സെക്കൻഡിനുള്ളിൽ</h2>
+            <h2 className="text-xl font-semibold">Start free in 60 seconds</h2>
             <p className="text-sm text-muted-foreground">
-               ഞങ്ങളുടെ സൗജന്യ OPHTHALMIC LENS TECHNICIAN COURSE INTRODUCTION
-               കോഴ്സിലേക്ക് ഉടൻ പ്രവേശനം നേടൂ. ക്രെഡിറ്റ് കാർഡ് ആവശ്യമില്ല.
+              Get instant access to Level 1 — our free ophthalmic lens technician introduction.
+              No credit card required.
             </p>
           </div>
         </div>
