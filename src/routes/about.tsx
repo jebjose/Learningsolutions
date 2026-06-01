@@ -15,7 +15,7 @@ export const Route = createFileRoute("/about")({
   }),
   component: AboutPage,
 });
-
+/* eslint-disable react-refresh/only-export-components */
 function AboutPage() {
   return (
     <div className="min-h-screen bg-background">

@@ -1,9 +1,10 @@
-import { createFileRoute, Link, Outlet, useLocation } from "@tanstack/react-router";
+import { createFileRoute, Link, Outlet, useLocation, useNavigate } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Clock, Users, Video as VideoIcon, ArrowRight, Star } from "lucide-react";
+import { Clock, Users, Video as VideoIcon, ArrowRight, Star, LayoutDashboard, LogOut,  } from "lucide-react";
 import { formatINR, formatVideoTotal, mockCourses } from "@/lib/admin-mock";
+import { useStudentAuth } from "@/lib/student-auth";
 
 export const Route = createFileRoute("/courses")({
   head: () => ({
@@ -93,6 +94,8 @@ function CoursesIndex() {
 }
 
 export function PublicHeader() {
+  const { user, isAuthenticated, logout } = useStudentAuth();
+  const navigate = useNavigate();
   return (
     <header className="sticky top-0 z-30 border-b bg-background/80 backdrop-blur">
       <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
@@ -107,8 +110,21 @@ export function PublicHeader() {
           <Link to="/courses" className="px-2 py-1 text-muted-foreground hover:text-foreground" activeProps={{ className: "text-foreground font-medium" }}>Courses</Link>
           <Link to="/tutors" className="hidden px-2 py-1 text-muted-foreground hover:text-foreground sm:inline" activeProps={{ className: "text-foreground font-medium" }}>Tutors</Link>
           <Link to="/about" className="hidden px-2 py-1 text-muted-foreground hover:text-foreground sm:inline" activeProps={{ className: "text-foreground font-medium" }}>About</Link>
-          <Button asChild size="sm" variant="ghost"><Link to="/login">Login</Link></Button>
-          <Button asChild size="sm"><Link to="/signup">Sign up</Link></Button>
+          {isAuthenticated ? (
+            <>
+              <Button asChild size="sm" variant="ghost"><Link to="/dashboard"><LayoutDashboard className="mr-1  h-4 w-4" />{user?.name ?? "Dashboard"}</Link></Button>
+              <Button size="sm"
+                      className="rounded-full bg-red-400 hover:bg-red-500 text-white px-4"
+                       onClick={() => {logout(); navigate({ to: "/" });}}>
+                <LogOut className="h-4 w-4" /> Logout
+              </Button>
+            </>
+          ) : ( 
+            <>
+            <Button asChild size="sm" variant="ghost"><Link to="/login">Login</Link></Button>
+            <Button asChild size="sm"><Link to="/signup">Sign up</Link></Button>
+            </>
+          )}
         </nav>
       </div>
     </header>

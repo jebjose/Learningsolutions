@@ -11,6 +11,7 @@ export type Student = {
 type Result = { ok: true } | { ok: false; error: string };
 
 interface StudentAuthState {
+  hydrated?: boolean;
   user: Student | null;
   isAuthenticated: boolean;
   login: (email: string, password: string) => Promise<Result>;
@@ -25,6 +26,7 @@ export const useStudentAuth = create<StudentAuthState>()(
     (set) => ({
       user: null,
       isAuthenticated: false,
+      hydrated: false,
       login: async (email, password) => {
         await new Promise((r) => setTimeout(r, 500));
         const e = email.trim().toLowerCase();
@@ -48,7 +50,13 @@ export const useStudentAuth = create<StudentAuthState>()(
       },
       logout: () => set({ user: null, isAuthenticated: false }),
     }),
-    { name: "student-auth" },
+    { name: "student-auth",
+      onRehydrateStorage: () => (state) => {
+        if (state) {
+          state.hydrated = true;
+        }
+     },
+    }
   ),
 );
 

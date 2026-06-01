@@ -27,7 +27,7 @@ export const Route = createFileRoute("/login")({
   }),
   component: LoginPage,
 });
-
+/* eslint-disable react-refresh/only-export-components */
 function LoginPage() {
   const [show, setShow] = useState(false);
   const navigate = useNavigate();
@@ -41,7 +41,7 @@ function LoginPage() {
     const res = await login(values.email, values.password);
     if (res.ok) {
       toast.success("Welcome back!");
-      navigate({ to: "/courses" });
+      navigate({ to: "/dashboard" });
     } else {
       toast.error(res.error);
     }

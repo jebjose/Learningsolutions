@@ -20,7 +20,7 @@ export const Route = createFileRoute("/")({
   }),
   component: LandingPage,
 });
-
+/* eslint-disable react-refresh/only-export-components */
 function LandingPage() {
   const featured = mockCourses.slice(0, 3);
   const topTutors = mockTutors.slice(0, 4);

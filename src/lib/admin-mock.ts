@@ -33,6 +33,7 @@ export type MockCourse = {
   language: string;
   price: number; // in INR
   isFree: boolean;
+  accessDays?: number; // paid courses only
   rating: number;
   reviews: number;
   students: number;
@@ -167,6 +168,7 @@ export const mockCourses: MockCourse[] = [
     language: "English / Hindi",
     price: 0,
     isFree: true,
+    accessDays: 90,
     rating: 4.8,
     reviews: 312,
     students: 4820,
@@ -206,6 +208,7 @@ export const mockCourses: MockCourse[] = [
     language: "English / Hindi",
     price: 10000,
     isFree: false,
+    accessDays: 180,
     rating: 4.9,
     reviews: 184,
     students: 1240,

@@ -14,11 +14,17 @@ import { Route as SignupRouteImport } from './routes/signup'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as CoursesRouteImport } from './routes/courses'
 import { Route as AboutRouteImport } from './routes/about'
+import { Route as StudentRouteImport } from './routes/_student'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AdminIndexRouteImport } from './routes/admin/index'
 import { Route as CoursesCourseIdRouteImport } from './routes/courses.$courseId'
 import { Route as AdminLoginRouteImport } from './routes/admin/login'
 import { Route as AdminLayoutRouteImport } from './routes/admin/_layout'
+import { Route as StudentSettingsRouteImport } from './routes/_student.settings'
+import { Route as StudentProfileRouteImport } from './routes/_student.profile'
+import { Route as StudentOrdersRouteImport } from './routes/_student.orders'
+import { Route as StudentMyCoursesRouteImport } from './routes/_student.my-courses'
+import { Route as StudentDashboardRouteImport } from './routes/_student.dashboard'
 import { Route as AdminLayoutUsersRouteImport } from './routes/admin/_layout.users'
 import { Route as AdminLayoutTutorsRouteImport } from './routes/admin/_layout.tutors'
 import { Route as AdminLayoutSettingsRouteImport } from './routes/admin/_layout.settings'
@@ -54,6 +60,10 @@ const AboutRoute = AboutRouteImport.update({
   path: '/about',
   getParentRoute: () => rootRouteImport,
 } as any)
+const StudentRoute = StudentRouteImport.update({
+  id: '/_student',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
@@ -78,6 +88,31 @@ const AdminLayoutRoute = AdminLayoutRouteImport.update({
   id: '/admin/_layout',
   path: '/admin',
   getParentRoute: () => rootRouteImport,
+} as any)
+const StudentSettingsRoute = StudentSettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
+  getParentRoute: () => StudentRoute,
+} as any)
+const StudentProfileRoute = StudentProfileRouteImport.update({
+  id: '/profile',
+  path: '/profile',
+  getParentRoute: () => StudentRoute,
+} as any)
+const StudentOrdersRoute = StudentOrdersRouteImport.update({
+  id: '/orders',
+  path: '/orders',
+  getParentRoute: () => StudentRoute,
+} as any)
+const StudentMyCoursesRoute = StudentMyCoursesRouteImport.update({
+  id: '/my-courses',
+  path: '/my-courses',
+  getParentRoute: () => StudentRoute,
+} as any)
+const StudentDashboardRoute = StudentDashboardRouteImport.update({
+  id: '/dashboard',
+  path: '/dashboard',
+  getParentRoute: () => StudentRoute,
 } as any)
 const AdminLayoutUsersRoute = AdminLayoutUsersRouteImport.update({
   id: '/users',
@@ -135,6 +170,11 @@ export interface FileRoutesByFullPath {
   '/login': typeof LoginRoute
   '/signup': typeof SignupRoute
   '/tutors': typeof TutorsRoute
+  '/dashboard': typeof StudentDashboardRoute
+  '/my-courses': typeof StudentMyCoursesRoute
+  '/orders': typeof StudentOrdersRoute
+  '/profile': typeof StudentProfileRoute
+  '/settings': typeof StudentSettingsRoute
   '/admin': typeof AdminLayoutRouteWithChildren
   '/admin/login': typeof AdminLoginRoute
   '/courses/$courseId': typeof CoursesCourseIdRoute
@@ -156,6 +196,11 @@ export interface FileRoutesByTo {
   '/login': typeof LoginRoute
   '/signup': typeof SignupRoute
   '/tutors': typeof TutorsRoute
+  '/dashboard': typeof StudentDashboardRoute
+  '/my-courses': typeof StudentMyCoursesRoute
+  '/orders': typeof StudentOrdersRoute
+  '/profile': typeof StudentProfileRoute
+  '/settings': typeof StudentSettingsRoute
   '/admin': typeof AdminIndexRoute
   '/admin/login': typeof AdminLoginRoute
   '/courses/$courseId': typeof CoursesCourseIdRoute
@@ -172,11 +217,17 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/_student': typeof StudentRouteWithChildren
   '/about': typeof AboutRoute
   '/courses': typeof CoursesRouteWithChildren
   '/login': typeof LoginRoute
   '/signup': typeof SignupRoute
   '/tutors': typeof TutorsRoute
+  '/_student/dashboard': typeof StudentDashboardRoute
+  '/_student/my-courses': typeof StudentMyCoursesRoute
+  '/_student/orders': typeof StudentOrdersRoute
+  '/_student/profile': typeof StudentProfileRoute
+  '/_student/settings': typeof StudentSettingsRoute
   '/admin/_layout': typeof AdminLayoutRouteWithChildren
   '/admin/login': typeof AdminLoginRoute
   '/courses/$courseId': typeof CoursesCourseIdRoute
@@ -200,6 +251,11 @@ export interface FileRouteTypes {
     | '/login'
     | '/signup'
     | '/tutors'
+    | '/dashboard'
+    | '/my-courses'
+    | '/orders'
+    | '/profile'
+    | '/settings'
     | '/admin'
     | '/admin/login'
     | '/courses/$courseId'
@@ -221,6 +277,11 @@ export interface FileRouteTypes {
     | '/login'
     | '/signup'
     | '/tutors'
+    | '/dashboard'
+    | '/my-courses'
+    | '/orders'
+    | '/profile'
+    | '/settings'
     | '/admin'
     | '/admin/login'
     | '/courses/$courseId'
@@ -236,11 +297,17 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/_student'
     | '/about'
     | '/courses'
     | '/login'
     | '/signup'
     | '/tutors'
+    | '/_student/dashboard'
+    | '/_student/my-courses'
+    | '/_student/orders'
+    | '/_student/profile'
+    | '/_student/settings'
     | '/admin/_layout'
     | '/admin/login'
     | '/courses/$courseId'
@@ -258,6 +325,7 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  StudentRoute: typeof StudentRouteWithChildren
   AboutRoute: typeof AboutRoute
   CoursesRoute: typeof CoursesRouteWithChildren
   LoginRoute: typeof LoginRoute
@@ -306,6 +374,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AboutRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_student': {
+      id: '/_student'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof StudentRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/': {
       id: '/'
       path: '/'
@@ -340,6 +415,41 @@ declare module '@tanstack/react-router' {
       fullPath: '/admin'
       preLoaderRoute: typeof AdminLayoutRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/_student/settings': {
+      id: '/_student/settings'
+      path: '/settings'
+      fullPath: '/settings'
+      preLoaderRoute: typeof StudentSettingsRouteImport
+      parentRoute: typeof StudentRoute
+    }
+    '/_student/profile': {
+      id: '/_student/profile'
+      path: '/profile'
+      fullPath: '/profile'
+      preLoaderRoute: typeof StudentProfileRouteImport
+      parentRoute: typeof StudentRoute
+    }
+    '/_student/orders': {
+      id: '/_student/orders'
+      path: '/orders'
+      fullPath: '/orders'
+      preLoaderRoute: typeof StudentOrdersRouteImport
+      parentRoute: typeof StudentRoute
+    }
+    '/_student/my-courses': {
+      id: '/_student/my-courses'
+      path: '/my-courses'
+      fullPath: '/my-courses'
+      preLoaderRoute: typeof StudentMyCoursesRouteImport
+      parentRoute: typeof StudentRoute
+    }
+    '/_student/dashboard': {
+      id: '/_student/dashboard'
+      path: '/dashboard'
+      fullPath: '/dashboard'
+      preLoaderRoute: typeof StudentDashboardRouteImport
+      parentRoute: typeof StudentRoute
     }
     '/admin/_layout/users': {
       id: '/admin/_layout/users'
@@ -407,6 +517,25 @@ declare module '@tanstack/react-router' {
   }
 }
 
+interface StudentRouteChildren {
+  StudentDashboardRoute: typeof StudentDashboardRoute
+  StudentMyCoursesRoute: typeof StudentMyCoursesRoute
+  StudentOrdersRoute: typeof StudentOrdersRoute
+  StudentProfileRoute: typeof StudentProfileRoute
+  StudentSettingsRoute: typeof StudentSettingsRoute
+}
+
+const StudentRouteChildren: StudentRouteChildren = {
+  StudentDashboardRoute: StudentDashboardRoute,
+  StudentMyCoursesRoute: StudentMyCoursesRoute,
+  StudentOrdersRoute: StudentOrdersRoute,
+  StudentProfileRoute: StudentProfileRoute,
+  StudentSettingsRoute: StudentSettingsRoute,
+}
+
+const StudentRouteWithChildren =
+  StudentRoute._addFileChildren(StudentRouteChildren)
+
 interface CoursesRouteChildren {
   CoursesCourseIdRoute: typeof CoursesCourseIdRoute
 }
@@ -455,6 +584,7 @@ const AdminLayoutRouteWithChildren = AdminLayoutRoute._addFileChildren(
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  StudentRoute: StudentRouteWithChildren,
   AboutRoute: AboutRoute,
   CoursesRoute: CoursesRouteWithChildren,
   LoginRoute: LoginRoute,
