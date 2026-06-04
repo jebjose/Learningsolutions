@@ -294,7 +294,84 @@ export const mockCourses: MockCourse[] = [
       s("l3-s2", "Workshop management roundtable", "2026-06-12", "7:00 PM IST", "75 min", "Vikram Mehta"),
       s("l3-s3", "1:1 mentor Q&A", "2026-06-19", "7:00 PM IST", "60 min", "Vikram Mehta", "Q&A"),
     ],
-  },
+  },{
+  id: "olt-l4",
+  title: "OPHTHALMIC LENS TECHNICIAN COURSE LEVEL 4",
+  level: 1,
+  tutorId: "t3",
+  instructor: instructor.name,
+  instructorAvatar: instructor.avatar,
+  instructorBio: instructor.bio,
+  instructorCourses: instructor.courses,
+  category: "Career Development",
+  language: "English / Hindi",
+  price: 12000,
+  isFree: false,
+  rating: 4.9,
+  reviews: 68,
+  students: 420,
+  views: 1950,
+  completion: 71,
+  revenue: 5_040_000,
+  publishedAt: "2026-05-01",
+  updatedAt: "2026-05-20",
+  status: "Published",
+  thumbnail: thumb("1521737604893-d14cc237f11d"),
+
+  shortDescription:
+    "Build confidence, communication skills, and professional habits to succeed in your career journey.",
+
+  description:
+    "This course helps students and professionals develop essential workplace skills including communication, leadership, time management, interview preparation, and career planning. Ideal for anyone looking to improve employability and professional growth.",
+
+  whatYouLearn: [
+    "Professional communication skills",
+    "Resume and LinkedIn profile building",
+    "Interview preparation techniques",
+    "Leadership and teamwork fundamentals",
+    "Time and productivity management",
+    "Career planning and goal setting",
+  ],
+
+  videos: [
+    v("cp1-v1", "Introduction to Career Success", "12:15", true),
+    v("cp1-v2", "Building Professional Confidence", "18:22", true),
+    v("cp1-v3", "Effective Workplace Communication", "21:10", true),
+    v("cp1-v4", "Resume Writing Masterclass", "17:45", true),
+    v("cp1-v5", "Interview Preparation Strategies", "20:08", true),
+    v("cp1-v6", "Time Management Techniques", "14:55", true),
+    v("cp1-v7", "Leadership & Team Collaboration", "19:30", true),
+    v("cp1-v8", "Creating Your Career Roadmap", "16:42", true),
+  ],
+
+  sessions: [
+    s(
+      "cp1-s1",
+      "Live Career Coaching Session",
+      "2026-06-08",
+      "6:00 PM IST",
+      "90 min",
+      "Vikram Mehta"
+    ),
+    s(
+      "cp1-s2",
+      "Resume & Interview Workshop",
+      "2026-06-15",
+      "7:00 PM IST",
+      "75 min",
+      "Vikram Mehta"
+    ),
+    s(
+      "cp1-s3",
+      "Career Growth Q&A",
+      "2026-06-22",
+      "7:00 PM IST",
+      "60 min",
+      "Vikram Mehta",
+      "Q&A"
+    ),
+  ],
+}
 ];
 
 export const formatINR = (n: number) =>
